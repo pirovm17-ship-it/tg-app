@@ -1,61 +1,36 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<title>Мое первое приложение</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-body {
-background-color: #1a1a1a;
-color: #ffffff;
-font-family: sans-serif;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-height: 100vh;
-}
-button {
-background-color: #00ff66;
-color: #000000;
-border: none;
-border-radius: 8px;
-padding: 10px 20px;
-margin: 5px;
-font-weight: bold;
-}
-button: hover {
-background-color: #00cc52;
-transform: scale(1.05)
-}
-</style>
-</head>
-<body>
-<h1>Мое первое приложение</h1>
-<p>Приложение создано hildey</p>
-<p id="balance">Баланс: 0р</p>
-    <button onclick="buy()">Купить</button>
-    <button onclick="sell()">Продать</button>
-<script>
-const tg = window.Telegram.WebApp;
-tg.expand();
-let money = 0;
-const balanceDisplay = document.getElementById('balance');
-function updateDisplay() {
-balanceDisplay.innerText = "Баланс: " + money + "р";
-}
-function buy() {
-money +=100;
-updateDisplay();
-}
-function sell() {
-if (money >=100) {
-money -= 100;
-} else {
-alert("Бро, ты на мели. Нечего продавать!");
-}
-updateDisplay();
-}
-</script>
-</body>
-</html>
+    <!-- Кнопки теперь чистые, без onclick -->
+    <button id="btn-buy">Купить</button>
+    <button id="btn-sell">Продать</button>
+
+    <script>
+        // Инициализация Телеграм WebApp
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.ready(); // Говорим Телеге, что приложение полностью загрузилось
+
+        let money = 0;
+        const balanceDisplay = document.getElementById('balance');
+        
+        // Находим кнопки по их ID
+        const buyBtn = document.getElementById('btn-buy');
+        const sellBtn = document.getElementById('btn-sell');
+
+        function updateDisplay() {
+            balanceDisplay.innerText = "Баланс: " + money + "р";
+        }
+
+        // Вешаем нормальные слушатели кликов
+        buyBtn.addEventListener('click', function() {
+            money += 100;
+            updateDisplay();
+        });
+
+        sellBtn.addEventListener('click', function() {
+            if (money >= 100) {
+                money -= 100;
+            } else {
+                tg.showAlert("Бро, ты на мели. Нечего продавать!"); // Юзаем красивый алерт от самой Телеги
+            }
+            updateDisplay();
+        });
+    </script>
